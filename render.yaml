@@ -1,0 +1,50 @@
+# Render Blueprint for Omniflix
+# Deploy to: https://dashboard.render.com/blueprints
+# Workspace: tea-dc8l5veq1p3s738f2e50 (id in comment only; workspace: key is invalid)
+
+services:
+  - type: web
+    name: omniflix
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: HOST
+        value: '0.0.0.0'
+      - key: PORT
+        value: '8080'
+      - key: TMDB_API_KEY
+        sync: false
+      - key: OMDB_API_KEY
+        sync: false
+      - key: WATCHMODE_API_KEY
+        sync: false
+      - key: ADMIN_EMAIL
+        sync: false
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: ANILIST_CLIENT_ID
+        sync: false
+      - key: ANILIST_CLIENT_SECRET
+        sync: false
+      - key: SESSION_SECRET
+        sync: false
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_ANON_KEY
+        sync: false
+      - key: STORAGE
+        value: supabase
+    # Free tier has no persistent disk. For file storage, upgrade to paid plan and uncomment:
+    # disk:
+    #   name: omniflix-data
+    #   mountPath: /app/.data
+    #   sizeGB: 1
+    healthCheckPath: /api/health
+    autoDeploy: true
+
+# workspace: tea-dc8l5veq1p3s738f2e50  # invalid key, kept as reference only
+# repo: https://github.com/ashikmahamudakash/Omniflix  # removed (Blueprint infers from connected repo)

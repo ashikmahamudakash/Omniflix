@@ -1,0 +1,27 @@
+{
+  "name": "Omniflix",
+  "version": "1.0.0",
+  "description": "Pre-rendered SPA for movie/TV browsing with multi-source data aggregation",
+  "type": "module",
+  "scripts": {
+    "start": "node server.mjs",
+    "dev": "node server.mjs",
+    "test": "node --check server.mjs && node scripts/audit.mjs && node scripts/check-assets.mjs",
+    "sitemap": "node generate-sitemap.mjs"
+  },
+  "keywords": [
+    "movies",
+    "tv",
+    "anime",
+    "streaming",
+    "spa",
+    "prerendered"
+  ],
+  "author": "",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {},
+  "devDependencies": {}
+}
